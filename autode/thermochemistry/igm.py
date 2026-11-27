@@ -464,14 +464,18 @@ def _entropy(species: "Species", params: _ThermoParams) -> float:
     else:
         raise NotImplementedError(f"Unrecognised method: {params.method}")
 
+    # Electronic entropy component is k_b ln (w0) where w0 is the multiplicity
+    # assuming higher electronic levels are inaccessible
+    s_elec = SIConstants.k_b * np.log(species.mult)
+
     logger.info(
         f"S_trans = {s_trans*Constants.n_a:.3f} J K-1 mol-1\n"
         f"S_rot = {s_rot*Constants.n_a:.3f} J K-1 mol-1\n"
         f"S_vib = {s_vib*Constants.n_a:.3f} J K-1 mol-1\n"
-        f"S_elec = 0.0"
+        f"S_elec = {s_elec*Constants.n_a:.3f} J K-1 mol-1\n"
     )
 
-    return s_trans + s_rot + s_vib
+    return s_trans + s_rot + s_vib + s_elec
 
 
 def _zpe(species: "Species"):
