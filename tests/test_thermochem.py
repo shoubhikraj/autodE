@@ -6,7 +6,7 @@ from autode import Molecule, Atom, Calculation, HessianKeywords
 from autode.transition_states import TSguess, TransitionState
 from autode.thermochemistry import calculate_thermo_cont
 from autode.input_output import xyz_file_to_atoms
-from autode.values import Energy
+from autode.values import Energy, PotentialEnergy
 from autode.species import Species
 from autode.methods import ORCA, G09
 from autode.constants import Constants
@@ -170,6 +170,14 @@ def test_freq_shift():
     # make the entropic contribution less, thus the free energy should be
     # larger (G = H - TS)
     assert alkane.g_cont < alkane_s.g_cont
+
+
+@testutils.work_in_zipped_dir(os.path.join(here, "data", "thermochem.zip"))
+def test_electronic_entropy(caplog):
+    # a doublet molecule
+    mol = Molecule("ch3-radical.xyz")
+    ref_s_rot = PotentialEnergy(0.00065446, "Ha").to("kcalmol-1")
+    pass
 
 
 @testutils.work_in_zipped_dir(os.path.join(here, "data", "thermochem.zip"))
